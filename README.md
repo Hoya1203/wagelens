@@ -1,6 +1,9 @@
 # WageLens — read your payslip like a labour inspector
 
 **Live app:** https://wagelens.pages.dev
+**Demo video:** https://youtu.be/xafoM8KPV9I (1:48)
+**Devpost submission:** https://devpost.com/software/wagelens-payslip-auditor
+**Hackathon:** Nebius AI Builder Hackathon (Dec 18, 2026 – Mar 11, 2027)
 
 WageLens is a payslip auditor for Korea's part-time workers. A worker uploads a photo or screenshot of
 a Korean payslip (급여명세서). The image goes directly to **Nebius Token Factory** and the open model
@@ -10,7 +13,7 @@ wage, weekly holiday allowance (주휴수당), overtime / night / holiday premiu
 insurance rates — cites the statute behind each finding, pulls live rate sources with **Tavily**,
 and drafts a Korean correction-request letter the worker can send.
 
-> Built for the **Nebius AI Builder Hackathon** (Dec 18, 2026 – Mar 11, 2027).
+> Built for the **Nebius AI Builder Hackathon** (Dec 18, 2026 – Mar 11, 2027). Submitted 2026-12-19.
 > Informational check against published rules — not legal advice.
 
 ---
@@ -92,11 +95,13 @@ up from `functions/` at the project root).
 - Live: `/api/health` → `{"ok":true,"nebius":false,"tavily":true,...}`; `/api/research` returns live
   2026 minimum-wage and insurance sources; sample payslips run end-to-end (audit → sources → letter
   → receipt).
+- `node scripts/live_check.mjs` posts the sample payslip to the deployed `/api/extract` and compares the
+  8 key figures once `NEBIUS_API_KEY` is set (it exits 2 with `NOT READY` while credits are pending).
 - **Nebius Token Factory live inference is pending credit activation** — the free Builder Program
   credits ($25 Token Factory) are being reviewed (quoted up to 2 business days from 2026-12-19).
   Until `NEBIUS_API_KEY` is set, the app loads hand-checked extraction fixtures for the two samples
   and clearly labels them as fixtures; the extraction call path is implemented and covered by mocked
-  tests (`tests/handler.test.mjs`).
+  tests (`tests/handler.test.mjs`). `docs/FOLLOWUP.md` lists the exact steps to switch it on.
 
 ## Assumptions (also shown in the app)
 

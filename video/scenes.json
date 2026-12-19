@@ -1,0 +1,78 @@
+{
+  "voice": "en-US-AriaNeural",
+  "rate": "+8%",
+  "scenes": [
+    {
+      "id": "s1",
+      "kicker": "Nebius AI Builder Hackathon · 2026–27",
+      "title": "WageLens — read your payslip like a labour inspector",
+      "caption": "Upload a Korean payslip · 2026 labour-law audit · live sources · correction letter",
+      "image": "shots/01-home.png",
+      "zoom": "in",
+      "text": "In Korea, one in four workers is a part-timer. Every month they get a payslip they are expected to trust. WageLens turns a photo of that payslip into an audit a labour inspector would recognise."
+    },
+    {
+      "id": "s2",
+      "kicker": "01 · The document",
+      "title": "A fictional payslip, like any part-timer's",
+      "caption": "₩10,000/h · 100h · 6h overtime · 4h holiday · no weekly holiday pay",
+      "image": "shots/02-payslip-plate.png",
+      "zoom": "out",
+      "text": "This fictional payslip shows ten thousand won an hour, a hundred hours, six hours of overtime, four on a holiday, and no weekly holiday allowance at all."
+    },
+    {
+      "id": "s3",
+      "kicker": "02 · Read then check",
+      "title": "Nemotron 3.5 Super VL reads. Code decides.",
+      "caption": "Image → Nebius Token Factory chat/completions → strict JSON schema → deterministic audit",
+      "image": "shots/03-audit.png",
+      "zoom": "in",
+      "text": "WageLens sends the image straight to Nebius Token Factory, to NVIDIA Nemotron 3.5 Super VL with a strict JSON schema. The model only reads the figures; the labour-law arithmetic is done in deterministic code. Against the 2026 minimum of ten thousand three hundred and twenty won an hour, expected pay is one million four hundred and forty-three thousand two hundred won."
+    },
+    {
+      "id": "s4",
+      "kicker": "03 · Findings",
+      "title": "₩243,200 short — each line cites its statute",
+      "caption": "Minimum Wage Act art. 6 · Labour Standards Act art. 55 & 56 · Notice 2025-47",
+      "image": "shots/04-findings.png",
+      "zoom": "out",
+      "text": "The worker actually received one million two hundred thousand — a gap of two hundred and forty-three thousand two hundred won. Each finding cites its statute: the Minimum Wage Act, and the Labour Standards Act for overtime, holiday work and weekly holiday pay. Every field stays editable, and the audit recalculates instantly."
+    },
+    {
+      "id": "s5",
+      "kicker": "04 · Live sources",
+      "title": "Tavily pulls the 2026 rates from the live web",
+      "caption": "2026 minimum-wage notice · 2026 four-insurance rates · official hosts first",
+      "image": "shots/05-tavily-sources.png",
+      "zoom": "in",
+      "text": "Tavily Search then pulls the live sources: the Ministry of Employment and Labor's 2026 minimum-wage notice and this year's employee insurance rates, ranked with official domains first."
+    },
+    {
+      "id": "s6",
+      "kicker": "05 · Act",
+      "title": "A Korean correction letter and a SHA-256 receipt",
+      "caption": "Editable letter · copy or download · tamper-evident audit receipt",
+      "image": "shots/06-letter-receipt.png",
+      "zoom": "out",
+      "text": "Then WageLens drafts a Korean correction-request letter ready to send, and a SHA-256 receipt of exactly the numbers that were checked."
+    },
+    {
+      "id": "s7",
+      "kicker": "Under the hood",
+      "title": "31 tests, zero dependencies, one Pages Function",
+      "caption": "public/src/audit.js · functions/api/[[path]].js · node --test",
+      "image": "shots/07-tests-plate.png",
+      "zoom": "in",
+      "text": "Under the hood it is one Cloudflare Pages function and zero dependencies. Thirty-one tests cover the audit engine, the schema, the letter, the receipt, and the API handler with mocked Nebius and Tavily upstreams."
+    },
+    {
+      "id": "s8",
+      "kicker": "WageLens",
+      "title": "Read your payslip like a labour inspector.",
+      "caption": "wagelens.pages.dev · github.com/Hoya1203/wagelens (MIT)",
+      "image": "shots/01-home.png",
+      "zoom": "out",
+      "text": "WageLens. Read your payslip like a labour inspector. Live at wagelens dot pages dot dev, and open source on GitHub."
+    }
+  ]
+}
