@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WageLens — read your Korean payslip like a labour inspector</title>
+  <meta name="description" content="WageLens reads a Korean payslip with NVIDIA Nemotron 3.5 Super VL on Nebius Token Factory, re-checks every line against 2026 Korean minimum-wage, weekly-holiday and insurance rules, pulls live rate sources with Tavily, and drafts a correction request." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161c'/%3E%3Ccircle cx='28' cy='28' r='13' fill='none' stroke='%23ffd43b' stroke-width='5'/%3E%3Cpath d='M38 38l14 14' stroke='%23ffd43b' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./" aria-label="WageLens home">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14161c"/><circle cx="28" cy="28" r="13" fill="none" stroke="#ffd43b" stroke-width="5"/><path d="M38 38l14 14" stroke="#ffd43b" stroke-width="6" stroke-linecap="round"/></svg>
+      <span class="brand-name">WageLens</span>
+      <span class="brand-sub">급여명세서 감사</span>
+    </a>
+    <div class="status-chips" id="status-chips" aria-live="polite">
+      <span class="chip" id="chip-nebius" data-state="loading">Nebius Token Factory · checking…</span>
+      <span class="chip" id="chip-tavily" data-state="loading">Tavily · checking…</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="kicker">2026 KOREAN LABOUR-LAW CHECK · 온라인 급여명세서 점검</p>
+      <h1>Read your payslip<br />like a labour inspector.</h1>
+      <p class="lede">
+        A part-time payslip is a legal document. WageLens reads it with
+        <strong>NVIDIA Nemotron 3.5 Super VL</strong> on <strong>Nebius Token Factory</strong>,
+        re-checks every line against the 2026 minimum wage, weekly-holiday (<span lang="ko">주휴수당</span>)
+        and insurance rules, pulls live rate sources with <strong>Tavily</strong>, and drafts a
+        correction request you can send.
+      </p>
+      <p class="hero-note">Deterministic arithmetic · no figure is trusted to the model · images are not stored.</p>
+    </section>
+
+    <div id="global-banner" class="banner" hidden></div>
+
+    <section class="card" id="step-upload">
+      <div class="step-head">
+        <span class="step-no">01</span>
+        <h2>Upload a payslip</h2>
+      </div>
+      <div class="upload-grid">
+        <label class="dropzone" id="dropzone" for="file-input">
+          <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp" hidden />
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 32V12m0 0l-8 8m8-8l8 8M10 34v4a4 4 0 004 4h20a4 4 0 004-4v-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="drop-title">Drop a payslip photo or screenshot</span>
+          <span class="drop-sub">PNG · JPEG · WebP · up to 3.5 MB — or click to choose a file</span>
+          <div class="preview" id="preview" hidden><img id="preview-img" alt="Selected payslip preview" /></div>
+        </label>
+        <div class="samples">
+          <p class="samples-title">No payslip yet? Try a fictional sample:</p>
+          <button type="button" class="sample-btn" data-sample="underpaid">
+            <span class="sample-tag">Sample A</span>
+            <span class="sample-name">Underpaid part-timer</span>
+            <span class="sample-desc">₩10,000/h · no weekly holiday pay</span>
+          </button>
+          <button type="button" class="sample-btn" data-sample="clean">
+            <span class="sample-tag">Sample B</span>
+            <span class="sample-name">Compliant payslip</span>
+            <span class="sample-desc">₩10,320/h · 주휴수당 included</span>
+          </button>
+          <button type="button" class="btn primary" id="btn-extract" disabled>Read payslip →</button>
+        </div>
+      </div>
+      <p class="fineprint">The image is sent to Nebius Token Factory for extraction and held in memory for that request only. Nothing is saved on this site.</p>
+    </section>
+
+    <section class="card" id="step-read" hidden>
+      <div class="step-head">
+        <span class="step-no">02</span>
+        <h2>Extracted fields</h2>
+        <span class="badge" id="extract-badge"></span>
+      </div>
+      <div id="extract-status" class="status-line" aria-live="polite"></div>
+      <div id="extract-meta" class="meta-line" hidden></div>
+      <div id="extract-fields" class="fields-grid"></div>
+      <details class="raw-details" id="raw-details" hidden>
+        <summary>Model notes &amp; reasoning</summary>
+        <div id="extract-notes"></div>
+        <pre id="extract-reasoning" hidden></pre>
+      </details>
+      <p class="fineprint">Every figure is editable. The audit below re-runs on every change — correct anything the reader misread.</p>
+    </section>
+
+    <section class="card" id="step-audit" hidden>
+      <div class="step-head">
+        <span class="step-no">03</span>
+        <h2>Payslip audit</h2>
+        <span class="badge" id="verdict-badge"></span>
+      </div>
+      <div class="audit-options">
+        <label class="check"><input type="checkbox" id="opt-five" checked /> Workplace has <strong>5 or more employees</strong> (overtime / night / holiday premiums apply)</label>
+        <label class="inline-num">Weeks in period <input type="number" id="opt-weeks" min="1" max="5.5" step="0.01" placeholder="auto" /></label>
+      </div>
+      <div class="verdict" id="verdict-box"></div>
+      <div class="table-wrap">
+        <table class="audit-table">
+          <thead><tr><th>Component</th><th>Basis</th><th class="num">Expected</th><th class="num">Paid</th><th class="num">Gap</th></tr></thead>
+          <tbody id="components-body"></tbody>
+        </table>
+      </div>
+      <h3 class="section-title">Findings</h3>
+      <div id="findings"></div>
+      <details class="raw-details">
+        <summary>2026 rules &amp; sources used</summary>
+        <ul class="basis-list" id="basis-list"></ul>
+        <h4>Assumptions</h4>
+        <ul class="assumption-list" id="assumption-list"></ul>
+      </details>
+    </section>
+
+    <section class="card" id="step-research" hidden>
+      <div class="step-head">
+        <span class="step-no">04</span>
+        <h2>Live rate check <span class="pill">Tavily</span></h2>
+      </div>
+      <div class="research-row">
+        <p class="research-desc">Pull the official 2026 minimum-wage notice and 2026 insurance rates from the live web — so the audit is anchored to today's sources, not a hard-coded table.</p>
+        <button type="button" class="btn" id="btn-research">Search live sources</button>
+      </div>
+      <div id="research-results" class="research-results" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="step-letter" hidden>
+      <div class="step-head">
+        <span class="step-no">05</span>
+        <h2>Correction request</h2>
+      </div>
+      <textarea id="letter" class="letter" rows="18" spellcheck="false" aria-label="Correction request letter"></textarea>
+      <div class="letter-actions">
+        <button type="button" class="btn" id="btn-copy">Copy letter</button>
+        <button type="button" class="btn" id="btn-download">Download .txt</button>
+        <span class="copy-ok" id="copy-ok" hidden>Copied ✓</span>
+      </div>
+      <div class="receipt">
+        <span class="receipt-label">Audit receipt (SHA-256)</span>
+        <code id="receipt-hash">…</code>
+      </div>
+    </section>
+
+    <section class="meta-section">
+      <h3>How it works</h3>
+      <ol class="how">
+        <li><strong>Read.</strong> The payslip image goes straight to Nebius Token Factory <code>chat/completions</code> with model <code>nvidia/Nemotron-3.5-Super-VL</code> and a strict JSON schema — no third-party router.</li>
+        <li><strong>Check.</strong> A deterministic engine (this page's <code>src/audit.js</code>) compares base pay, overtime/night/holiday premiums, weekly holiday allowance and the 2026 insurance rates, and cites the statute for each finding.</li>
+        <li><strong>Source.</strong> Tavily Search fetches the live 2026 minimum-wage notice and insurance rates for the reader to verify.</li>
+        <li><strong>Act.</strong> A Korean correction-request letter is generated from the audit, plus a SHA-256 receipt of the numbers that were checked.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>WageLens · built for the Nebius AI Builder Hackathon 2026–27.</p>
+    <p>Informational check against published 2026 rules, not legal advice. For a real dispute, call the Ministry of Employment and Labor helpline <strong>1350</strong> (Korea) or a licensed labour attorney.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

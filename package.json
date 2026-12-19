@@ -1,0 +1,16 @@
+{
+  "name": "wagelens",
+  "version": "1.0.0",
+  "description": "WageLens — read a Korean payslip with NVIDIA Nemotron 3.5 Super VL on Nebius Token Factory, re-check every line against 2026 Korean labour-law minimums, live rates via Tavily, and draft a correction request.",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "samples": "python3 tools/make_samples.py",
+    "dev": "node tools/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
