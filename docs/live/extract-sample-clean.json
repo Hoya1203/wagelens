@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-23T00:26:00.113Z",
+  "base": "https://wagelens.pages.dev",
+  "status": 200,
+  "elapsedMs": 7685,
+  "data": {
+    "ok": true,
+    "extraction": {
+      "is_payslip": true,
+      "employer_name": "화명커피 (가상)",
+      "employee_name": "박서연",
+      "period_year": 2026,
+      "period_month": 11,
+      "hourly_wage": 10320,
+      "scheduled_weekly_hours": 20,
+      "worked_hours": 80,
+      "overtime_hours": 0,
+      "night_hours": 0,
+      "holiday_work_hours": 0,
+      "base_pay": 825600,
+      "overtime_pay": 0,
+      "night_pay": 0,
+      "holiday_work_pay": 0,
+      "weekly_holiday_allowance": 165120,
+      "allowances_total": 0,
+      "gross_pay": 990720,
+      "deductions": {
+        "national_pension": 47059,
+        "health_insurance": 35616,
+        "long_term_care": 4680,
+        "employment_insurance": 8916,
+        "income_tax": 0,
+        "local_income_tax": 0,
+        "other": 0
+      },
+      "net_pay": 894449,
+      "confidence": "high",
+      "notes": []
+    },
+    "mode": "schema",
+    "model": "nvidia/Nemotron-3.5-Super-VL",
+    "usage": {
+      "completion_tokens": 2735,
+      "prompt_tokens": 1696,
+      "total_tokens": 4431,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 2406,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0,
+        "created_cache_tokens": 0,
+        "multimodal_tokens": {
+          "image": 1133
+        }
+      }
+    },
+    "reasoning": "The user wants me to extract data from a Korean payslip image and return it as a JSON object. I need to follow the specific rules and schema described in the prompt.\n\nLet me analyze the image:\n\n**Header:**\n- Title: 급여명세서 (Payslip)\n- Date: 2026년 11월분 (November 2026)\n- 사업장 (Workplace): 화명커피 (가상)\n- 근로자 (Employee): 박서연\n- 지급일 (Payment date): 2026-12-10\n- 고용형태 (Employment type): 단시간근로 (시급제) - Part-time (hourly)\n\n**근무·임금 요약 (Work & Wage Summary):**\n- 시급 (Hourly wage): ₩10,320\n- 주 소정근로 (Scheduled weekly hours): 20시간\n- 기본 근로 (Basic work hours): 80시간\n- 연장 (Overtime): 0시간\n- 야간 (Night): 0시간\n- 휴일 (Holiday): 0시간\n\n**임금 지급 내역 (Wage Payment Details):**\nColumns: 항목 (Item), 산정 (Calculation), 금액(원) (Amount)\n\n1. 기본급: 80h × 10,320 = 825,600\n2. 연장근로수당: - = 0\n3. 야간근로수당: - = 0\n4. 휴일근로수당: - = 0\n5. 주휴수당: 4주 × 8h × 20/40 × 10,320 = 165,120\n6. 식대: - = 0\n\n**지급 합계 (Gross Pay Total): 990,720**\n\n**공제 내역 (Deductions):**\n- 국민연금 (4.75%): 47,059\n- 건강보험 (3.595%): 35,616\n- 장기요양보험: 4,680\n- 고용보험 (0.9%): 8,916\n- 소득세: 0\n- 지방소득세: 0\n- 기타공제: 0\n\n**공제 합계 (Deductions Total): 96,271**\n\n**실수령액 (Net Pay): ₩894,449**\n\nNow mapping to the JSON schema fields:\n\n- hourly_wage: 10320 (from 시급 ₩10,320)\n- worked_hours: 80 (from 기본 근로 80시간) - this is the hours paid at base rate\n- overtime_hours: 0 (연장 0시간)\n- night_hours: 0 (야간 0시간)\n- holiday_work_hours: 0 (휴일 0시간)\n- base_pay: 825600 (기본금)\n- overtime_pay: 0\n- night_pay: 0\n- holiday_work_pay: 0\n- weekly_holiday_allowance: 165120 (주휴수당)\n- allowances_total: 0 (식대 is 0, no other allowances shown)\n- gross_pay: 990720 (지급 합계)\n- net_pay: 894449 (실수령액)\n\nDeductions:\n- national_pension: 47059\n- health_insurance: 35616\n- long_term_care_insurance: 4680\n- employment_insurance: 8916\n- income_tax: 0\n- local_income_tax: 0\n- other: 0 (or null? The schema says \"anything else summed into other\". Here 기타공제 is 0, so 0)\n\nscheduled_weekly_hours: 20 (주 소정근로 20시간)\n\nconfidence: high (all figures are clearly legible)\n\nnotes: empty array since everything is clear and digital\n\nis_payslip: true\n\nLet me double check the deductions section. The image shows:\n- 국민연금 (4.75%): 47,059\n- 건강보험 (3.595%): 35,616\n- 장기요양보험: 4,680\n- 고용보험 (0.9%): 8,916\n- 소득세: 0\n- 지방소득세: 0\n- 기타공제: 0\n- 공제 합계: 96,271\n\nWait, I need to check the exact field names for the JSON. The prompt describes:\n- deductions: 국민연금, 건강보험, 장기요양(보험), 고용보험, 소득세, 지방소득세, and anything else summed into other.\n\nSo the JSON should have these as separate fields under a deductions object, or as separate top-level fields? The prompt says \"return the JSON object described by the schema\" but doesn't explicitly give the JSON schema structure. However, based on the field descriptions, it seems like a flat object or nested object. Let me assume a reasonable structure.\n\nActually, looking at the instructions again: \"return the JSON object described by the schema.\" But no explicit JSON schema is provided in the text. I need to infer the structure. Usually for these tasks, it's a flat JSON object with the fields mentioned.\n\nLet me structure it as:\n\n{\n  \"hourly_wage\": 10320,\n  \"worked_hours\": 80,\n  \"overtime_hours\": 0,\n  \"night_hours\": 0,\n  \"holiday_work_hours\": 0,\n  \"base_pay\": 825600,\n  \"overtime_pay\": 0,\n  \"night_pay\": 0,\n  \"holiday_work_pay\": 0,\n  \"weekly_holiday_allowance\": 165120,\n  \"allowances_total\": 0,\n  \"gross_pay\": 990720,\n  \"net_pay\": 894449,\n  \"deductions\": {\n    \"national_pension\": 47059,\n    \"health_insurance\": 35616,\n    \"long_term_care_insurance\": 4680,\n    \"employment_insurance\": 8916,\n    \"income_tax\": 0,\n    \"local_income_tax\": 0,\n    \"other\": 0\n  },\n  \"scheduled_weekly_hours\": 20,\n  \"confidence\": \"high\",\n  \"notes\": [],\n  \"is_payslip\": true\n}\n\nWait, the prompt says \"deductions: 국민연금, 건강보험, 장기요양(보험), 고용보험, 소득세, 지방소득세, and anything else summed into other. Use 0 when the line shows 0; null when not shown at all.\"\n\nThis could mean either:\n1. A nested \"deductions\" object with these keys\n2. Flat keys like national_pension, health_insurance, etc.\n\nGiven the context, I think a nested object makes sense, but I'm not 100% sure. However, looking at typical extraction tasks, flat fields might be expected. But the way it's phrased \"deductions: ...\" suggests a nested object. Let me provide a nested object for deductions to be safe, or maybe I should look for clues.\n\nActually, re-reading: \"return the JSON object described by the schema.\" Since no explicit schema was given in the prompt text (just field descriptions), I'll use a reasonable structure. I'll use a nested \"deductions\" object.\n\nWait, let me reconsider. The prompt lists:\n- hourly_wage\n- worked_hours\n- overtime_hours\n- night_hours\n- holiday_work_hours\n- base_pay\n- overtime_pay\n- night_pay\n- holiday_work_pay\n- weekly_holiday_allowance\n- allowances_total\n- gross_pay\n- net_pay\n- deductions: ...\n- scheduled_weekly_hours\n- confidence\n- notes\n- is_payslip\n\nI think the safest is to have a \"deductions\" object containing the sub-fields.\n\nLet me verify the numbers again from the image:\n- 시급: ₩10,320 -> hourly_wage: 10320\n- 기본 근로: 80시간 -> worked_hours: 80\n- 연장: 0시간 -> overtime_hours: 0\n- 야간: 0시간 -> night_hours: 0\n- 휴일: 0시간 -> holiday_work_hours: 0\n- 기본금: 825,600 -> base_pay: 825600\n- 연장근로수당: 0 -> overtime_pay: 0\n- 야간근로수당: 0 -> night_pay: 0\n- 휴일근로수당: 0 -> holiday_work_pay: 0\n- 주휴수당: 165,120 -> weekly_holiday_allowance: 165120\n- 식대: 0 -> allowances_total: 0\n- 지급 합계: 990,720 -> gross_pay: 990720\n- 실수령액: ₩894,449 -> net_pay: 894449\n\nDeductions:\n- 국민연금: 47,059\n- 건강보험: 35,616\n- 장기요양보험: 4,680\n- 고용보험: 8,916\n- 소득세: 0\n- 지방소득세: 0\n- 기타공제: 0 -> other: 0\n\nTotal deductions: 47,059 + 35,616 + 4,680 + 8,916 + 0 + 0 + 0 = 96,271. Matches the image.\n\nscheduled_weekly_hours: 20 (주 소정근로 20시간)\n\nconfidence: high\n\nnotes: [] (everything is clearly printed, no handwriting, no cutoffs)\n\nis_payslip: true\n\nOne thing: the image shows \"지급일 2026-12-10\" and header \"2026년 11월분\". This is consistent.\n\nLet me write the final JSON.",
+    "ms": 7644
+  }
+}

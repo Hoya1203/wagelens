@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-23T00:25:44.061Z",
+  "base": "https://wagelens.pages.dev",
+  "status": 200,
+  "elapsedMs": 5367,
+  "data": {
+    "ok": true,
+    "extraction": {
+      "is_payslip": true,
+      "employer_name": "해봉분식 화명점 (가상)",
+      "employee_name": "김민준",
+      "period_year": 2026,
+      "period_month": 11,
+      "hourly_wage": 10000,
+      "scheduled_weekly_hours": 25,
+      "worked_hours": 100,
+      "overtime_hours": 6,
+      "night_hours": 0,
+      "holiday_work_hours": 4,
+      "base_pay": 1000000,
+      "overtime_pay": 90000,
+      "night_pay": 0,
+      "holiday_work_pay": 60000,
+      "weekly_holiday_allowance": 0,
+      "allowances_total": 50000,
+      "gross_pay": 1200000,
+      "deductions": {
+        "national_pension": 45000,
+        "health_insurance": 40000,
+        "long_term_care": 5000,
+        "employment_insurance": 10800,
+        "income_tax": 0,
+        "local_income_tax": 0,
+        "other": 0
+      },
+      "net_pay": 1099200,
+      "confidence": "high",
+      "notes": []
+    },
+    "mode": "schema",
+    "model": "nvidia/Nemotron-3.5-Super-VL",
+    "usage": {
+      "completion_tokens": 1905,
+      "prompt_tokens": 1696,
+      "total_tokens": 3601,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": null,
+        "audio_tokens": null,
+        "reasoning_tokens": 1561,
+        "rejected_prediction_tokens": null
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": null,
+        "cached_tokens": 0,
+        "created_cache_tokens": 0,
+        "multimodal_tokens": {
+          "image": 1133
+        }
+      }
+    },
+    "reasoning": "The user wants me to extract information from a Korean payslip image and return it as a JSON object based on a specific schema.\n\n**1. Analyze the Image:**\n*   **Title:** 급여명세서 (Pay Slip)\n*   **Date/Period:** 2026년 11월분 (November 2026) - Wait, looking closer at the top right, it says \"2026년 11월분\". But the 지급일 (Payment Date) says \"2026-12-10\".\n*   **Company Name:** 해봉분식 화명점 (가상) - Note: \"(가상)\" means virtual/sample.\n*   **Employee Name:** 김민준\n*   **Employment Type:** 단시간근로 (시급제) - Part-time (Hourly system).\n\n**2. Section: 근무·임금 요약 (Work & Wage Summary)**\n*   시급 (Hourly Wage): ₩10,000\n*   주 소정근로 (Scheduled Weekly Hours): 25시간 (25 hours)\n*   기본 근로 (Regular Hours): 100시간 (100 hours)\n*   연장 (Overtime): 6시간 (6 hours)\n*   야간 (Night): 0시간 (0 hours)\n*   휴일 (Holiday): 4시간 (4 hours)\n\n**3. Section: 임금 지급 내역 (Wage Payment Details)**\n*   기본급 (Base Pay): 100h x 10,000 = 1,000,000\n*   연장근로수당 (Overtime Pay): 6h x 10,000 x 1.5 = 90,000\n*   야간근로수당 (Night Pay): - = 0\n*   휴일근로수당 (Holiday Pay): 4h x 10,000 x 1.5 = 60,000\n*   주휴수당 (Weekly Holiday Allowance): - = 0\n*   식대 (Meal Allowance): 월 정액 = 50,000\n*   지급 합계 (Gross Pay): 1,200,000\n\n**4. Section: 공제 내역 (Deduction Details)**\n*   국민연금 (National Pension): 45,000 (4.5%)\n*   건강보험 (Health Insurance): 40,000 (3.3%)\n*   장기요양보험 (Long-term Care Insurance): 5,000\n*   고용보험 (Employment Insurance): 10,800 (0.9%)\n*   소득세 (Income Tax): 0\n*   지방소득세 (Local Income Tax): 0\n*   기타공제 (Other Deductions): 0\n*   공제 합계 (Total Deductions): 100,800\n\n**5. Section: 실수령액 (Net Pay)**\n*   ₩1,099,200\n\n**3. Map to Schema:**\n\n*   `hourly_wage`: 10000 (from 시급)\n*   `worked_hours`: 100 (from 기본 근로)\n*   `overtime_hours`: 6 (from 연장)\n*   `night_hours`: 0 (from 야간)\n*   `holiday_work_hours`: 4 (from 휴일)\n*   `base_pay`: 1000000 (from 기본금)\n*   `overtime_pay`: 90000 (from 연장근로수당)\n*   `night_pay`: 0 (from 야간근로수당)\n*   `holiday_work_pay`: 60000 (from 휴일근로수당)\n*   `weekly_holiday_allowance`: 0 (from 주휴수당)\n*   `allowances_total`: 50000 (from 식대)\n*   `gross_pay`: 1200000 (from 지급 합계)\n*   `net_pay`: 1099200 (from 실수령액)\n\n*   `deductions`:\n    *   `national_pension`: 45000\n    *   `health_insurance`: 40000\n    *   `long_term_care_insurance`: 5000\n    *   `employment_insurance`: 10800\n    *   `income_tax`: 0\n    *   `local_income_tax`: 0\n    *   `other`: 0 (기타공제 is 0)\n\n*   `scheduled_weekly_hours`: 25 (from 주 소정근로)\n*   `confidence`: high (everything is very clear)\n*   `notes`: [] (Nothing ambiguous, it's a generated sample document \"(가상)\")\n*   `is_payslip`: true\n\n**4. Construct JSON:**\n```json\n{\n  \"hourly_wage\": 10000,\n  \"worked_hours\": 100,\n  \"overtime_hours\": 6,\n  \"night_hours\": 0,\n  \"holiday_work_hours\": 4,\n  \"base_pay\": 1000000,\n  \"overtime_pay\": 90000,\n  \"night_pay\": 0,\n  \"holiday_work_pay\": 60000,\n  \"weekly_holiday_allowance\": 0,\n  \"allowances_total\": 50000,\n  \"gross_pay\": 1200000,\n  \"net_pay\": 1099200,\n  \"deductions\": {\n    \"national_pension\": 45000,\n    \"health_insurance\": 40000,\n    \"long_term_care_insurance\": 5000,\n    \"employment_insurance\": 10800,\n    \"income_tax\": 0,\n    \"local_income_tax\": 0,\n    \"other\": 0\n  },\n  \"scheduled_weekly_hours\": 25,\n  \"confidence\": \"high\",\n  \"notes\": [],\n  \"is_payslip\": true\n}\n```\nDouble check values.\n- `allowances_total`: Only 식대 is listed as an allowance (50,000). Correct.\n- `deductions`: The image lists \"기타공제\" as 0. So `other` is 0.\n- `weekly_holiday_allowance`: Row says \"-\" and amount 0. Correct.\n- `scheduled_weekly_hours`: \"주 소정근로 25시간\". Correct.\n\nFinal check on format: All amounts as integers without commas.\n\nLet's assemble.",
+    "ms": 5326
+  }
+}

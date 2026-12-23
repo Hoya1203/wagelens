@@ -92,16 +92,19 @@ up from `functions/` at the project root).
 
 - `node --test tests/*.test.mjs` → **31 pass / 0 fail** (audit math, schema, letter, hash, handler with
   mocked Nebius & Tavily upstreams).
-- Live: `/api/health` → `{"ok":true,"nebius":false,"tavily":true,...}`; `/api/research` returns live
-  2026 minimum-wage and insurance sources; sample payslips run end-to-end (audit → sources → letter
-  → receipt).
-- `node scripts/live_check.mjs` posts the sample payslip to the deployed `/api/extract` and compares the
-  8 key figures once `NEBIUS_API_KEY` is set (it exits 2 with `NOT READY` while credits are pending).
-- **Nebius Token Factory live inference is pending credit activation** — the free Builder Program
-  credits ($25 Token Factory) are being reviewed (quoted up to 2 business days from 2026-12-19).
-  Until `NEBIUS_API_KEY` is set, the app loads hand-checked extraction fixtures for the two samples
-  and clearly labels them as fixtures; the extraction call path is implemented and covered by mocked
-  tests (`tests/handler.test.mjs`). `docs/FOLLOWUP.md` lists the exact steps to switch it on.
+- Live: `/api/health` → `{"ok":true,"nebius":true,"tavily":true,...}`; `/api/extract` calls Nebius
+  Token Factory live (`nvidia/Nemotron-3.5-Super-VL`, strict `json_schema`); `/api/research` returns
+  live 2026 minimum-wage and insurance sources; sample payslips run end-to-end (audit → sources →
+  letter → receipt).
+- `node scripts/live_check.mjs` posts each sample payslip to the deployed `/api/extract` and compares
+  8 key figures — **both samples pass 8/8** (2026-12-23: underpaid 5.4 s, clean 7.7 s, confidence
+  `high`; responses saved in `docs/live/extract-sample-*.json`, live badge screenshot in
+  `docs/screenshots/02-extracted-fields-live.png`).
+- Nebius Token Factory credits come from the Nebius AI Builder Program ($25 Token Factory promo code,
+  redeemed 2026-12-22 with no card on file) and `NEBIUS_API_KEY` is set as a Cloudflare Pages secret.
+  If the key is not set (e.g. a local fork), the app falls back to the hand-checked extraction
+  fixtures for the two samples and labels them as fixtures; the extraction path is also covered by
+  mocked tests (`tests/handler.test.mjs`). `docs/FOLLOWUP.md` keeps the runbook.
 
 ## Assumptions (also shown in the app)
 

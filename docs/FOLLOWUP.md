@@ -1,5 +1,12 @@
 # Follow-up runbook — switch on live Nebius Token Factory extraction
 
+> **DONE — 2026-12-23 KST.** Builder Program promo code arrived 2026-12-22 13:06 KST.
+> - Token Factory `$25` code `vdhBqFWFdEfUd3gm` redeemed in the Token Factory billing screen (billing details form, South Korea, postal 46526; **no card added**). Organization `Dong-A University-xjh`: Billing **Active**, balance **$25.00** — transaction `Adjustment: Token Factory $25 Single Use - AI Builder Program` +$25.00 (23 Dec 00:23 UTC).
+> - API key `wagelens-pages` created (project `default-project`, expires 2031-12-22) and captured straight into the vault as `NEBIUS_API_KEY`; uploaded as a Pages secret for `wagelens`; redeployed (`635561db.wagelens.pages.dev`); `/api/health` → `nebius:true`.
+> - `node scripts/live_check.mjs` → **LIVE VERIFICATION PASSED**, 8/8 on `underpaid` (5.4 s, 3601 tok) and 8/8 on `clean` (7.7 s, 4431 tok), model `nvidia/Nemotron-3.5-Super-VL`, mode `schema`. Responses: `docs/live/extract-sample-{underpaid,clean}.json`. Live badge screenshot: `docs/screenshots/02-extracted-fields-live.png`. Credits screenshots: `docs/screenshots/08-live-nebius-credits.png`, `09-live-nebius-promo-applied.png`.
+> - Devpost: project story + Additional info updated 2026-12-23 (screenshot `docs/screenshots/10-devpost-live-updated.png`); status still **Submitted** (5/5 steps done).
+> - Not done (optional): demo video re-render, FOLLOWUP step 8 (scheduled-action notes / hackathon memory topic / `글로벌 해커톤 현황판` mini-app), AI Cloud `$25` code `WcdvR8G7xmZ4qnk2` (unused, expires 2027-06-30), 「Tavily $25 / Toloka $50」 partner credits.
+
 Status at 2026-12-19 14:20 KST:
 
 - Devpost project **submitted** (editable until 2027-03-12 05:00 KST): https://devpost.com/software/wagelens-payslip-auditor
